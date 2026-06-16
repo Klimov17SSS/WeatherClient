@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:cvt="clr-namespace:WeatherClient.Converters"
+             x:Class="WeatherClient.MainPage"
+             BackgroundColor="#F5F5F5">
+
+    <ContentPage.Resources>
+        <cvt:WeatherConditionToImageConverter x:Key="WeatherConditionToImageConverter"/>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Заголовок -->
+            <Label Text="Прогноз погоды"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#1565C0"/>
+
+            <Label Text="Введите почтовый индекс и получите актуальную информацию о погоде."
+                   HorizontalTextAlignment="Center"
+                   TextColor="Gray"/>
+
+            <!-- Ввод данных -->
+            <Frame CornerRadius="10"
+                   Padding="15"
+                   BackgroundColor="White">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Почтовый индекс"/>
+
+                    <Entry x:Name="txtPostalCode"
+                           Placeholder="Например: 10115"/>
+
+                    <Button x:Name="btnRefresh"
+                            Text="Получить погоду"
+                            BackgroundColor="#2196F3"
+                            TextColor="White"
+                            Clicked="btnRefresh_Clicked"/>
+
+                    <ActivityIndicator x:Name="actIsBusy"
+                                       IsRunning="False"
+                                       HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Карточка с погодой -->
+            <Frame CornerRadius="10"
+                   Padding="15"
+                   BackgroundColor="White">
+
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      ColumnDefinitions="*,*">
+
+                    <!-- Погода -->
+                    <Label Grid.Row="0"
+                           Grid.Column="0"
+                           Text="Состояние:"/>
+
+                    <HorizontalStackLayout Grid.Row="0"
+                                           Grid.Column="1">
+
+                        <Image HeightRequest="25"
+                               WidthRequest="25"
+                               Source="{Binding Condition, Converter={StaticResource WeatherConditionToImageConverter}}"/>
+
+                        <Label Text="{Binding Condition}"
+                               Margin="5,0,0,0"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Температура -->
+                    <Label Grid.Row="1"
+                           Grid.Column="0"
+                           Text="Температура:"/>
+
+                    <Label Grid.Row="1"
+                           Grid.Column="10"
+                           Text="{Binding Temperature}"/>
+
+                    <!-- Влажность -->
+                    <Label Grid.Row="2"
+                           Grid.Column="0"
+                           Text="Влажность:"/>
+
+                    <Label Grid.Row="2"
+                           Grid.Column="1"
+                           Text="{Binding Humidity}"/>
+
+                    <!-- Осадки -->
+                    <Label Grid.Row="3"
+                           Grid.Column="0"
+                           Text="Осадки:"/>
+
+                    <Label Grid.Row="3"
+                           Grid.Column="1"
+                           Text="{Binding Precipitation}"/>
+
+                    <!-- Ветер -->
+                    <Label Grid.Row="4"
+                           Grid.Column="0"
+                           Text="Скорость ветра:"/>
+
+                    <Label Grid.Row="4"
+                           Grid.Column="1"
+                           Text="{Binding Wind}"/>
+
+                </Grid>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
